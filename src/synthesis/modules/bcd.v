@@ -1,0 +1,5 @@
+module bcd (
+    input
+);
+    
+endmodule
