@@ -1,6 +1,13 @@
-# C:/"Program Files"/altera/13.1/quartus/bin/cygwin/bin/bash
+# Putanja RC: 		C:/altera/13.1/quartus/bin/cygwin/bin/bash
+# Putanja paviljon: C:/"Program Files"/altera/13.1/quartus/bin/cygwin/bin/bash
 # cd tooling
 # ./xpack/bin/make
+
+# 3 za CycloneIII, 5 za CycloneV
+PLOCICA = 3
+
+# 1 ako se radi u paviljonu, 0 ako se radi u RC-u
+PAVILJON = 0
 
 SIMUL_TOP_LEVEL_MODULE = top
 SIMUL_LIB = work
@@ -19,23 +26,46 @@ SIMUL_IS_QUESTA_USED = 0
 # C:\\"Program Files"\\altera\\13.1\\modelsim_ase\\win32aloem\\ 
 # C:\\"Program Files"\\questasim64_10.4c\\win64\\ 
 # C:\\Program1\\questasim64_10.7c\\win64\\ 
-SIMUL_TOOL_EXE_DIR_PATH = /cygdrive/c/altera/13.1/modelsim_ase/win32aloem/#C:\\"Program Files"\\altera\\13.1\\modelsim_ase\\win32aloem\\
+ifeq ($(PAVILJON), 1)
+SIMUL_TOOL_EXE_DIR_PATH = C:\\"Program Files"\\altera\\13.1\\modelsim_ase\\win32aloem\\
+else
+SIMUL_TOOL_EXE_DIR_PATH = C:\\altera\\13.1\\modelsim_ase\\win32aloem\\
+endif
 
 # DE0_TOP (CycloneIII)
 # DE0_CV_TOP (CycloneV)
+ifeq ($(PLOCICA), 3)
 SYNTH_TOP_LEVEL_MODULE = DE0_TOP
+else ifeq ($(PLOCICA), 5)
+SYNTH_TOP_LEVEL_MODULE = DE0_CV_TOP
+endif
+
+ifeq ($(PLOCICA), 3)
 # CycloneIII
-# CycloneV
 SYNTH_DEVICE_FAMILY = CycloneIII
+else ifeq ($(PLOCICA), 5)
+# CycloneV
+SYNTH_DEVICE_FAMILY = CycloneV
+endif
+
+ifeq ($(PLOCICA), 3)
 # EP3C16F484C6 (CycloneIII)
-# 5CEBA4F23C7 (CycloneV)
 SYNTH_DEVICE_PART = EP3C16F484C6
+else ifeq ($(PLOCICA), 5)
+# 5CEBA4F23C7 (CycloneV)
+SYNTH_DEVICE_PART = 5CEBA4F23C7
+endif
+
 SYNTH_CYCLONE3_DEFAULT_ASSIGNMENT_FILE = ./config/boards/cyclone3/assignment_defaults.qdf
 SYNTH_CYCLONE5_DEFAULT_ASSIGNMENT_FILE = ./config/boards/cyclone5/assignment_defaults.qdf
 SYNTH_CYCLONE5_CONSTRAINTS_FILE = ./config/boards/cyclone5/DE0_CV_TOP.sdc
 # either empty variable or path ending with \\ i.e. double backslash
 # C:\\"Program Files"\\altera\\13.1\\quartus\\bin\\ 
+ifeq ($(PAVILJON), 1)
 SYNTH_TOOL_EXE_DIR_PATH = C:\\"Program Files"\\altera\\13.1\\quartus\\bin\\
+else
+SYNTH_TOOL_EXE_DIR_PATH = C:\\altera\\13.1\\quartus\\bin\\
+endif
 
 LIST_FILE_ICARUS = ./config/list-icarus-verilog.lst
 LIST_FILE_SIMUL = ./config/list-src-files-simul.lst
